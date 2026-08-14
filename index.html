@@ -146,7 +146,6 @@
             transition: opacity 0.3s ease;
         }
 
-        /* Move side panels lower on Hero Section to avoid clashing with text */
         .side-panel-hero {
             top: 68%;
         }
@@ -164,7 +163,6 @@
             backdrop-filter: blur(4px);
         }
 
-        /* Custom focus alignment for Img 1 */
         .side-photo.img-top-focus {
             object-position: top center;
         }
@@ -327,11 +325,6 @@
             box-shadow: 0 8px 24px rgba(255, 87, 34, 0.35), 0 2px 6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
         }
 
-        .btn:active {
-            transform: translateY(-1px);
-            box-shadow: 0 3px 8px rgba(255, 87, 34, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
         .grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -350,6 +343,7 @@
             display: flex;
             flex-direction: column;
             transition: border-color 0.3s ease, transform 0.3s ease;
+            box-sizing: border-box;
         }
 
         .card:hover {
@@ -381,16 +375,53 @@
             transition: border-color 0.3s ease;
         }
 
-        .reviews-wrapper:hover {
-            border-color: rgba(255, 87, 34, 0.3);
-        }
-
         #cueup-reviews {
             width: 100%;
             min-height: 260px;
             border-radius: 8px;
             overflow: hidden;
             background: transparent;
+        }
+
+        /* FALLBACK REVIEWS STYLING */
+        .fallback-reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            text-align: left;
+        }
+
+        .fallback-review-card {
+            background: rgba(12, 12, 12, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-stars {
+            color: var(--accent-orange);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .review-text {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
+        .review-author {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .cueup-footer {
@@ -467,10 +498,26 @@
             .side-panel { display: none; }
         }
 
+        /* MOBILE RESPONSIVE FIXES */
         @media (max-width: 900px) {
-            body { scroll-snap-type: none; }
-            .page { height: auto; min-height: auto; padding-top: 110px; padding-bottom: 50px; }
+            body { 
+                scroll-snap-type: none; 
+            }
             
+            .page { 
+                height: auto; 
+                min-height: auto; 
+                padding-top: 130px;
+                padding-bottom: 60px; 
+            }
+            
+            .badge {
+                font-size: 0.78rem;
+                padding: 5px 14px;
+                margin-top: 10px;
+                margin-bottom: 15px;
+            }
+
             h1 { font-size: 2rem; }
             p.subtitle { font-size: 1rem; }
             .logo-text { font-size: 1.5rem; }
@@ -480,13 +527,31 @@
             .header-container { justify-content: center; }
             .header-spacer, .header-cta { display: none; }
 
-            .grid, .media-grid {
+            .grid {
                 grid-template-columns: 1fr;
                 gap: 16px;
             }
 
-            .card { padding: 22px 18px; }
-            .tags { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; -webkit-overflow-scrolling: touch; }
+            .fallback-reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card { 
+                padding: 22px 18px; 
+                height: auto;
+            }
+
+            .tags { 
+                flex-wrap: wrap; 
+                gap: 6px;
+                margin-top: 12px;
+            }
+
+            .media-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
             .page-nav { right: 10px; gap: 10px; }
             .dot { width: 8px; height: 8px; }
             .contact-section { padding: 20px; }
@@ -495,7 +560,7 @@
 </head>
 <body>
 
-    <!-- TOP PROGRESS BAR (Thin 2px layout) -->
+    <!-- TOP PROGRESS BAR -->
     <div class="progress-container">
         <div class="progress-bar" id="progressBar"></div>
     </div>
@@ -618,20 +683,56 @@
                 <h2 style="font-size: 2rem; margin-bottom: 8px;">Client Reviews & Recorded Mixes</h2>
                 <p class="subtitle">Read feedback from past events and listen to live sets.</p>
                 
-                <!-- CUEUP SCRIPT-BASED DARK WIDGET -->
+                <!-- CUEUP SCRIPT-BASED DARK WIDGET WITH STATIC FALLBACK -->
                 <div class="reviews-wrapper">
                     <div 
                         id="cueup-reviews" 
                         data-cueup-user="humanitidj" 
                         data-theme="dark"
-                    ></div>
+                    >
+                        <!-- FALLBACK REVIEWS DISPLAYED IF WIDGET SCRIPT DOES NOT LOAD -->
+                        <div class="fallback-reviews-grid">
+                            <div class="fallback-review-card">
+                                <div>
+                                    <div class="review-stars">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <div class="review-text">"Hugh was the DJ at our wedding and he was amazing. Read the room perfectly and kept the dance floor full all night. Highly recommended!"</div>
+                                </div>
+                                <div class="review-author">
+                                    <i class="fa-solid fa-circle-check" style="color: var(--accent-orange);"></i> Verified Client • Wedding Event
+                                </div>
+                            </div>
+
+                            <div class="fallback-review-card">
+                                <div>
+                                    <div class="review-stars">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <div class="review-text">"Great communication beforehand, incredible sound system setup, and brilliant mixing. Made our company event unforgettable."</div>
+                                </div>
+                                <div class="review-author">
+                                    <i class="fa-solid fa-circle-check" style="color: var(--accent-orange);"></i> Verified Client • Corporate Event
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="cueup-footer">
                         <a href="https://cueup.io/user/humanitidj#reviews" target="_blank" rel="noopener noreferrer">
                             <i class="fa-solid fa-star" style="color: var(--accent-orange); margin-right: 5px;"></i> Read all reviews on Cueup
                         </a>
-                        <a href="https://cueup.io" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px;">
+                        <a href="https://cueup.io/user/humanitidj" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px;">
                             <img src="https://cueup.io/favicon.ico" alt="Cueup Logo" style="width: 18px; height: 18px; border-radius: 50%;" />
-                            <span>Verified Reviews</span>
+                            <span>Verified Cueup Profile</span>
                         </a>
                     </div>
                 </div>
